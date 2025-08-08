@@ -1,0 +1,155 @@
+.add-article-dialog {
+  width: 100vw;
+  height: 100vh;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog-header {
+  background-color: #4CAF50;
+  color: white;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  
+  .close-button, .validate-button {
+    color: white;
+  }
+}
+
+.dialog-content {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.articles-section {
+  padding: 16px 0;
+}
+
+.search-section {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  margin-bottom: 24px;
+  
+  .search-field {
+    flex: 1;
+  }
+}
+
+.selected-articles {
+  .article-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background-color: #fafafa;
+    
+    .article-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      
+      .article-counter {
+        background-color: #2196F3;
+        color: white;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 14px;
+      }
+      
+      .article-details {
+        h4 {
+          margin: 0 0 4px 0;
+          font-size: 16px;
+          font-weight: 500;
+        }
+        
+        p {
+          margin: 0;
+          color: #666;
+          font-size: 14px;
+        }
+      }
+    }
+    
+    .article-actions {
+      display: flex;
+      gap: 8px;
+      
+      button {
+        color: #666;
+        
+        &:hover {
+          color: #f44336;
+        }
+      }
+    }
+  }
+}
+
+.description-section {
+  padding: 16px 0;
+  
+  .description-field {
+    width: 100%;
+  }
+}
+
+.fab-add-button {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #f44336;
+  
+  &:hover {
+    background-color: #d32f2f;
+  }
+}
+
+.mat-mdc-tab-group {
+  .mat-mdc-tab-header {
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  .mat-mdc-tab-body-wrapper {
+    padding-top: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-section {
+    flex-direction: column;
+    align-items: stretch;
+    
+    button {
+      margin-top: 8px;
+    }
+  }
+  
+  .article-item {
+    .article-info {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+  }
+}
+

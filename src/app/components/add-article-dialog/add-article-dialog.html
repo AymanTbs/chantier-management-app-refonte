@@ -1,0 +1,64 @@
+<div class="add-article-dialog">
+  <div class="dialog-header">
+    <button mat-icon-button (click)="closeDialog()" class="close-button">
+      <mat-icon>close</mat-icon>
+    </button>
+    <h2>Ajouter Demande Achat</h2>
+    <button mat-icon-button (click)="validateSelection()" class="validate-button">
+      <mat-icon>check</mat-icon>
+    </button>
+  </div>
+
+  <div class="dialog-content">
+    <mat-tab-group>
+      <mat-tab label="ARTICLES">
+        <div class="articles-section">
+          <div class="search-section">
+            <mat-form-field appearance="outline" class="search-field">
+              <mat-label>Article</mat-label>
+              <input matInput placeholder="Rechercher un article..." (input)="searchArticles($event)">
+            </mat-form-field>
+            <button mat-raised-button color="primary" (click)="openArticlesList()">
+              <mat-icon>add</mat-icon>
+              Ajouter
+            </button>
+          </div>
+
+          <div class="selected-articles" *ngIf="selectedArticles.length > 0">
+            <div class="article-item" *ngFor="let article of selectedArticles">
+              <div class="article-info">
+                <div class="article-counter">{{ article.quantity }}</div>
+                <div class="article-details">
+                  <h4>{{ article.name }}</h4>
+                  <p>{{ article.description }}</p>
+                </div>
+              </div>
+              <div class="article-actions">
+                <button mat-icon-button (click)="decreaseQuantity(article)">
+                  <mat-icon>remove_circle_outline</mat-icon>
+                </button>
+                <button mat-icon-button (click)="removeArticle(article)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+      
+      <mat-tab label="DESCRIPTION">
+        <div class="description-section">
+          <mat-form-field appearance="outline" class="description-field">
+            <mat-label>Description</mat-label>
+            <textarea matInput rows="10" placeholder="Entrez une description..."></textarea>
+          </mat-form-field>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+
+  <button mat-fab color="primary" class="fab-add-button" (click)="openArticlesList()">
+    <mat-icon>add</mat-icon>
+  </button>
+</div>
+

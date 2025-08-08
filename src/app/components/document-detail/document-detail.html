@@ -1,0 +1,85 @@
+<div class="document-detail">
+  <div class="detail-header">
+    <button mat-icon-button (click)="goBack()" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="header-info">
+      <h1>{{ documentId }}</h1>
+      <span class="chantier-id">{{ chantierId }}</span>
+    </div>
+    <div class="header-actions">
+      <button mat-icon-button (click)="refreshData()">
+        <mat-icon>refresh</mat-icon>
+      </button>
+      <button mat-icon-button>
+        <mat-icon>search</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="detail-content" *ngIf="!loading && documentDetails">
+    <mat-tab-group>
+      <mat-tab label="ARTICLES">
+        <div class="articles-section">
+          <div class="articles-list" *ngIf="documentDetails.articles && documentDetails.articles.length > 0">
+            <div class="article-item" *ngFor="let article of documentDetails.articles">
+              <div class="article-info">
+                <h4>{{ article.name }}</h4>
+                <p class="article-description">{{ article.description }}</p>
+                <div class="article-meta">
+                  <span class="article-code">{{ article.code }}</span>
+                  <span class="article-unit">{{ article.unit }}</span>
+                </div>
+              </div>
+              <div class="article-quantities">
+                <div class="quantity-info">
+                  <span class="quantity-label">Commandé</span>
+                  <span class="quantity-value">{{ article.quantityOrdered }}</span>
+                </div>
+                <div class="quantity-info received" *ngIf="article.quantityReceived > 0">
+                  <span class="quantity-label">Reçu</span>
+                  <span class="quantity-value received">{{ article.quantityReceived }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="no-articles" *ngIf="!documentDetails.articles || documentDetails.articles.length === 0">
+            <mat-icon>inbox</mat-icon>
+            <p>Aucun article trouvé pour ce document</p>
+          </div>
+        </div>
+      </mat-tab>
+      
+      <mat-tab label="DESCRIPTION">
+        <div class="description-section">
+          <div class="description-content" *ngIf="documentDetails.description">
+            <p>{{ documentDetails.description }}</p>
+          </div>
+          <div class="no-description" *ngIf="!documentDetails.description">
+            <mat-icon>description</mat-icon>
+            <p>Aucune description disponible</p>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    <mat-spinner></mat-spinner>
+    <p>Chargement des détails...</p>
+  </div>
+
+  <div class="error" *ngIf="!loading && !documentDetails">
+    <mat-icon>error</mat-icon>
+    <p>Erreur lors du chargement des détails du document</p>
+    <button mat-raised-button color="primary" (click)="refreshData()">
+      Réessayer
+    </button>
+  </div>
+
+  <button mat-fab color="primary" class="fab-button" (click)="editDocument()">
+    <mat-icon>edit</mat-icon>
+  </button>
+</div>
+

@@ -1,0 +1,66 @@
+<div class="article-list-dialog">
+  <div class="dialog-header">
+    <button mat-icon-button (click)="closeDialog()" class="close-button">
+      <mat-icon>close</mat-icon>
+    </button>
+    <h2>Article</h2>
+    <button mat-icon-button (click)="validateSelection()" class="validate-button">
+      <mat-icon>check</mat-icon>
+    </button>
+  </div>
+
+  <div class="dialog-content">
+    <div class="search-section">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Rechercher un article</mat-label>
+        <input matInput placeholder="Tapez pour rechercher..." (input)="filterArticles($event)">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="articles-list" *ngIf="!loading">
+      <div class="article-item" 
+           *ngFor="let article of filteredArticles" 
+           (click)="selectArticle(article)"
+           [class.selected]="isSelected(article)">
+        <div class="article-info">
+          <h4>{{ article.name }}</h4>
+          <p>{{ article.description }}</p>
+          <span class="article-code">{{ article.code }}</span>
+        </div>
+        <div class="article-actions" *ngIf="getArticleQuantity(article) > 0">
+          <div class="quantity-controls">
+            <button mat-icon-button (click)="decreaseQuantity(article, $event)">
+              <mat-icon>remove_circle_outline</mat-icon>
+            </button>
+            <span class="quantity">{{ getArticleQuantity(article) }}</span>
+            <button mat-icon-button (click)="increaseQuantity(article, $event)">
+              <mat-icon>add_circle_outline</mat-icon>
+            </button>
+            <button mat-icon-button (click)="removeArticle(article, $event)" class="remove-button">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      <mat-spinner></mat-spinner>
+      <p>Chargement des articles...</p>
+    </div>
+
+    <div class="no-results" *ngIf="!loading && filteredArticles.length === 0">
+      <mat-icon>search_off</mat-icon>
+      <p>Aucun article trouvé</p>
+    </div>
+  </div>
+
+  <div class="selected-summary" *ngIf="selectedArticles.length > 0">
+    <div class="summary-content">
+      <span>{{ selectedArticles.length }} article(s) sélectionné(s)</span>
+      <span class="total-quantity">Total: {{ getTotalQuantity() }}</span>
+    </div>
+  </div>
+</div>
+

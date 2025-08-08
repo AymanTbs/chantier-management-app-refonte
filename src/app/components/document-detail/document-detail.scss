@@ -1,0 +1,276 @@
+.document-detail {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f9fafb;
+}
+
+.detail-header {
+  background-color: #FF9800;
+  color: white;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  
+  .back-button {
+    color: white;
+    margin-right: 16px;
+  }
+  
+  .header-info {
+    flex: 1;
+    
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    
+    .chantier-id {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+  }
+  
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    
+    button {
+      color: white;
+      
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
+}
+
+.detail-content {
+  flex: 1;
+  overflow: hidden;
+  
+  .mat-mdc-tab-group {
+    height: 100%;
+    
+    .mat-mdc-tab-body-wrapper {
+      flex: 1;
+      overflow-y: auto;
+    }
+  }
+}
+
+.articles-section {
+  padding: 16px;
+  
+  .articles-list {
+    .article-item {
+      background-color: white;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      
+      .article-info {
+        flex: 1;
+        
+        h4 {
+          margin: 0 0 8px 0;
+          font-size: 16px;
+          font-weight: 600;
+          color: #333;
+        }
+        
+        .article-description {
+          margin: 0 0 8px 0;
+          color: #666;
+          font-size: 14px;
+          line-height: 1.4;
+        }
+        
+        .article-meta {
+          display: flex;
+          gap: 16px;
+          
+          .article-code {
+            font-size: 12px;
+            color: #999;
+            font-family: monospace;
+            background-color: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+          }
+          
+          .article-unit {
+            font-size: 12px;
+            color: #666;
+          }
+        }
+      }
+      
+      .article-quantities {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-end;
+        
+        .quantity-info {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          
+          .quantity-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+          }
+          
+          .quantity-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2196F3;
+            
+            &.received {
+              color: #4CAF50;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .no-articles {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: #999;
+    
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+    }
+    
+    p {
+      margin: 0;
+      font-size: 16px;
+    }
+  }
+}
+
+.description-section {
+  padding: 16px;
+  
+  .description-content {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    p {
+      margin: 0;
+      line-height: 1.6;
+      color: #333;
+    }
+  }
+  
+  .no-description {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: #999;
+    
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+    }
+    
+    p {
+      margin: 0;
+      font-size: 16px;
+    }
+  }
+}
+
+.loading, .error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 40px;
+  
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+  
+  p {
+    margin: 0 0 16px 0;
+    color: #666;
+    text-align: center;
+  }
+}
+
+.error {
+  color: #f44336;
+  
+  mat-icon {
+    color: #f44336;
+  }
+}
+
+.fab-button {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #FF9800;
+  
+  &:hover {
+    background-color: #F57C00;
+  }
+}
+
+@media (max-width: 768px) {
+  .detail-header {
+    .header-info {
+      h1 {
+        font-size: 18px;
+      }
+      
+      .chantier-id {
+        font-size: 12px;
+      }
+    }
+  }
+  
+  .articles-section {
+    .articles-list {
+      .article-item {
+        flex-direction: column;
+        gap: 12px;
+        
+        .article-quantities {
+          align-self: flex-end;
+          flex-direction: row;
+          gap: 16px;
+        }
+      }
+    }
+  }
+}
+
