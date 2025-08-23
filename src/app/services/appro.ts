@@ -11,8 +11,11 @@ export class ApproService {
 
   constructor(private http: HttpClient) { }
 
+  getBatidocdDetails(bciId: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}?tablere=batidocd&val=${bciId}`);
+  }
+
   getApproDocuments(chantierId: string): Observable<ApproDocument[]> {
     return this.http.get<ApproDocument[]>(`${this.baseUrl}?tablere=batida&val=${chantierId}`);
   }
 }
-
