@@ -47,11 +47,11 @@ export class ApproSectionComponent implements OnInit {
   loadApproData() {
     this.loading = true;
     this.approService.getApproDocuments(this.chantierId).subscribe({
-      next: (data) => {
+      next: (data: ApproDocument[]) => {
         this.documents = data;
         this.loading = false;
       },
-      error: (error) => {
+      error: (error: any) => {
         console.error('Erreur lors du chargement des données Appro:', error);
         this.loading = false;
       }
@@ -128,4 +128,3 @@ export class ApproSectionComponent implements OnInit {
     return valide === 1 ? 'Validé' : 'En attente';
   }
 }
-
