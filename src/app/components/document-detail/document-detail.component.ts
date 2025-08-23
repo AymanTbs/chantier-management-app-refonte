@@ -7,6 +7,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { HttpClient } from '@angular/common/http';
+import { ApproService } from '../../services/appro';
 
 export interface DocumentArticle {
   id: string;
@@ -51,6 +52,7 @@ export class DocumentDetailComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private http: HttpClient,
+    private approService: ApproService,
     private dialogRef: MatDialogRef<DocumentDetailComponent>,
     @Inject(MAT_DIALOG_DATA) public data: { documentId: string; chantierId: string }
   ) {}
@@ -66,9 +68,7 @@ export class DocumentDetailComponent implements OnInit {
     this.loading = true;
     
     // Appel API pour récupérer les détails du document
-    const apiUrl = `/api/recherche/tbdata?tablere=batidocd&val=${this.documentId}`;
-    
-    this.http.get<any>(apiUrl).subscribe({
+    this.approService.getBatidocdDetails(this.documentId).subscribe({
       next: (data) => {
         this.processDocumentData(data);
         this.loading = false;
@@ -158,4 +158,3 @@ export class DocumentDetailComponent implements OnInit {
     // Ici on pourrait ouvrir un dialog d'édition ou naviguer vers une page d'édition
   }
 }
-
