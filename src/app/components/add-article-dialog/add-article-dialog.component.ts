@@ -79,13 +79,15 @@ export class AddArticleDialogComponent implements OnInit {
     const existingArticle = this.selectedArticles.find(a => a.id === article.id);
     
     if (existingArticle) {
-      existingArticle.quantity += 1;
+      // Si l'article existe déjà, ajouter la quantité sélectionnée
+      existingArticle.quantity += article.quantity || 1;
     } else {
+      // Sinon, ajouter l'article avec sa quantité sélectionnée
       this.selectedArticles.push({
         id: article.id,
         name: article.name,
         description: article.description,
-        quantity: 1
+        quantity: article.quantity || 1
       });
     }
   }
@@ -105,4 +107,3 @@ export class AddArticleDialogComponent implements OnInit {
     }
   }
 }
-
