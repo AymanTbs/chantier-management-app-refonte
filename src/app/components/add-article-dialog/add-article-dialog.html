@@ -37,6 +37,9 @@
                 <button mat-icon-button (click)="decreaseQuantity(article)">
                   <mat-icon>remove_circle_outline</mat-icon>
                 </button>
+                <button mat-icon-button (click)="article.quantity = article.quantity + 1">
+                  <mat-icon>add_circle_outline</mat-icon>
+                </button>
                 <button mat-icon-button (click)="removeArticle(article)">
                   <mat-icon>delete</mat-icon>
                 </button>
